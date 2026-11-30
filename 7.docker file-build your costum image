@@ -1,0 +1,105 @@
+devops@docker:~$ sudo -i
+[sudo] password for devops:
+root@docker:~# mkdir /test
+root@docker:~# cd /t
+test/ tmp/
+root@docker:~# cd /test/
+root@docker:/test# tar -czvf test.tar.gz file1 file2
+root@docker:/test# ls
+Dockerfile  file1  file2  test.tar.gz
+  
+
+root@docker:/test# vi Dockerfile
+
+FROM ubuntu
+LABEL   desc="custom ubuntu"
+COPY file1 file2 /dir1/
+ADD test.tar.gz /dir2/
+RUN echo hello
+RUN apt update  
+RUN apt install
+RUN apt install vim -y (y for yes)  
+  
+
+root@docker:/test# touch file1 file2
+root@docker:/test# ls
+Dockerfile  file1  file2
+root@docker:/test# docker build -t myimagvl .     
+
+| دستور / پارامتر | توضیحات |
+|---|---|
+| `docker build` | ساخت Docker Image |
+| `-t` | تعیین نام و تگ برای Image |
+| `myimagvl3` | نام Image |
+| `.` | دایرکتوری فعلی به‌عنوان Build Context و محل جست‌وجوی Dockerfile |
+  
+  
+[+] Building 56.7s (11/11) FINISHED                                                                                                            docker:default
+ => [internal] load build definition from Dockerfile                                                                                                     0.1s
+ => => transferring dockerfile: 174B                                                                                                                     0.0s
+ => [internal] load metadata for docker.io/library/ubuntu:latest                                                                                         0.2s
+ => [internal] load .dockerignore                                                                                                                        0.1s
+ => => transferring context: 2B                                                                                                                          0.0s
+ => [1/6] FROM docker.io/library/ubuntu:latest@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c                                   0.2s
+ => => resolve docker.io/library/ubuntu:latest@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c                                   0.2s
+ => [internal] load build context                                                                                                                        0.1s
+ => => transferring context: 76B                                                                                                                         0.0s
+ => CACHED [2/6] COPY file1 file2 /dir1/                                                                                                                 0.0s
+ => CACHED [3/6] ADD test.tar.gz /dir2/                                                                                                                  0.0s
+ => [4/6] RUN echo hello                                                                                                                                 0.9s
+ => [5/6] RUN apt update                                                                                                                                43.9s
+ => [6/6] RUN apt install                                                                                                                                2.9s
+ => exporting to image                                                                                                                                   6.5s
+ => => exporting layers                                                                                                                                  4.0s
+ => => exporting manifest sha256:1498cbd6b9658dcf6b3de57ff578c16f5660b051e1314b06be8f6d46859eb287                                                        0.3s
+ => => exporting config sha256:c5da56ee8ecf8d47110c0673451d9b6bb55f1a883202bb9096c91043949e33ab                                                          0.3s
+ => => exporting attestation manifest sha256:ba278f2b05ebec6d1c729bda80a550eff9cf6e9a7e42ccac93f3a7b5b222d623                                            0.3s
+ => => exporting manifest list sha256:f26d7d1f6f43550f8fd8834912c0a2cd93fd53a523fe71777cb594568a8a9e15                                                   0.3s
+ => => naming to docker.io/library/myimagvl4:latest                                                                                                      0.0s
+ => => unpacking to docker.io/library/myimagvl4:latest                                                                                                   1.0s
+root@docker:/test# vim Dockerfile
+root@docker:/test# docker build -t myimagvl4 .
+
+  
+[+] Building 39.8s (12/12) FINISHED                                                                                                            docker:default
+ => [internal] load build definition from Dockerfile                                                                                                     0.1s
+ => => transferring dockerfile: 198B                                                                                                                     0.0s
+ => [internal] load metadata for docker.io/library/ubuntu:latest                                                                                         0.2s
+ => [internal] load .dockerignore                                                                                                                        0.1s
+ => => transferring context: 2B                                                                                                                          0.0s
+ => [internal] load build context                                                                                                                        0.1s
+ => => transferring context: 76B                                                                                                                         0.0s
+ => [1/7] FROM docker.io/library/ubuntu:latest@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c                                   0.2s
+ => => resolve docker.io/library/ubuntu:latest@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c                                   0.2s
+ => CACHED [2/7] COPY file1 file2 /dir1/                                                                                                                 0.0s
+ => CACHED [3/7] ADD test.tar.gz /dir2/                                                                                                                  0.0s
+ => CACHED [4/7] RUN echo hello                                                                                                                          0.0s
+ => CACHED [5/7] RUN apt update                                                                                                                          0.0s
+ => CACHED [6/7] RUN apt install                                                                                                                         0.0s
+ => [7/7] RUN apt install vim -y                                                                                                                        29.6s
+ => exporting to image                                                                                                                                   8.0s
+ => => exporting layers                                                                                                                                  5.1s
+ => => exporting manifest sha256:4cafe96660e0586130f3bf6248907c59ced74866cfa84557166768f878697c53                                                        0.3s
+ => => exporting config sha256:c40ee998860e6f9784663a73386f4bc2240f933444974782c14712829de5905e                                                          0.3s
+ => => exporting attestation manifest sha256:d7766f5eb61ea962dd2206f46116689189ce14da21c7aa7d3ec66c11cc996dc1                                            0.3s
+ => => exporting manifest list sha256:5f9d56a1534ecbd7c9000723c53e3b12f837b0a498ec76b8bd61b9ea09572ace                                                   0.3s
+ => => naming to docker.io/library/myimagvl4:latest                                                                                                      0.0s
+ => => unpacking to docker.io/library/myimagvl4:latest                                                                                                      0.3s
+root@docker:/test# docker image
+image   (Manage images)  images  (List images
+
+                                  
+root@docker:/test# docker images
+                                                                                                                                          i Info →   U  In Use
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+busybox:latest    a46257e06c82       6.74MB         2.23MB    U
+centos:7          be65f488b776        299MB         76.1MB
+cont4:latest      f92598653793        156MB         42.1MB    U
+httpd:latest      ce3b1e5ab31c        175MB         47.7MB    U
+myimagvl:latest   21a7964db2fa        156MB         42.1MB
+nginx:latest      600f7cd45e27        240MB         66.8MB    U
+ubuntu:latest     6a06111c3b0a        160MB         45.9MB    U
+root@docker:/test# docker run -it --name custom myimagvl:latest
+root@21a7964db2fa:/# cd /dir1/
+root@21a7964db2fa:/dir1# ls
+file1  file2
