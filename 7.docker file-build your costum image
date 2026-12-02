@@ -18,7 +18,10 @@ ADD test.tar.gz /dir2/
 RUN echo hello
 RUN apt update  
 RUN apt install
-RUN apt install vim -y (y for yes)  
+RUN apt install vim -y (y for yes) 
+ENV mayvar="123"
+USER ali
+WORKDIR ${}
   
 
 root@docker:/test# touch file1 file2
