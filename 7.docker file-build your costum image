@@ -21,9 +21,15 @@ RUN apt install
 RUN apt install vim -y (y for yes) 
 ENV mayvar="123"
 USER ali
-WORKDIR ${}
-  
-
+ENV mypath=/home/anisa
+WORKDIR $mypath
+CMD ["/bin/bash"]
+SHELL ["/bin/bash","-c"]
+(this instructin dont work in this image and they just there for documention)
+.ENTRYPOINY ["ping"]
+.CMD ["8.8.8.8"]
+.HEALTHCHECK --interval=2m --timedout=3s CMD curl 127.0.0.1 || exit 1
+   
 root@docker:/test# touch file1 file2
 root@docker:/test# ls
 Dockerfile  file1  file2
@@ -106,3 +112,5 @@ root@docker:/test# docker run -it --name custom myimagvl:latest
 root@21a7964db2fa:/# cd /dir1/
 root@21a7964db2fa:/dir1# ls
 file1  file2
+====================================================================
+
