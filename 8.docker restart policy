@@ -1,0 +1,4 @@
+docker run -itd --restart always ubuntu:latest
+
+docker run -itd ubuntu:latest (as defult ; no restart policy)
+  
