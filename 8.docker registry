@@ -1,0 +1,17 @@
+DELOY A REGIDTRY SERVER 
+  
+#Creat a container as a local registry
+ docker run -d -p 5000:5000 --restart=always --name registry registry:v2
+#Tagging on that image to push your local registry *if you dont using tag, this image download from github
+  docker tag myimage localhost/5000:myiamge:v1
+#push image to registry  
+  docker push localhost/5000:myimage:v1
+
+DOCKER REGISTRY WEB
+docker run -d -p 5000:5000 --restart=always --name registry registry:v2
+docker run -d -p 5000:5000 --restart=always --name registry-web --link registry -e REGISTRY-URL=https://registry:5000/v2 -e REGISTRY_NAME=localhost:5000 hyper/docker-registry-web
+#access to docker registry web on your pv ip and port 8080
+    
+    
+
+    
