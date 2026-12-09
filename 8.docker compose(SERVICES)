@@ -1,0 +1,39 @@
+LIST OF DOCKER COMPOSE SERVICES
+#to see what is currently running:
+   docker compose ps(show containers of this copmpose)
+   docker compose images
+#display the running proccess:
+  docker compose top
+#if you started compose with docker-compose up -d, stop your services ones your've finished with thwm:
+ docker compose stop
+        stoping CONTAIER-APP1...DONE
+        stoping CONTAIER-APP2...DONE
+
+ docker compose start
+        starting CONTAIER-APP1...DONE
+        starting CONTAIER-APP2...DONE
+
+docker compose restart
+        restarting CONTAIER-APP1...DONE
+        restarting CONTAIER-APP2...DONE
+#check sintax command
+ docker compose config
+#check logs
+ docker compose log
+ docker compose log -f (live)
+ docker compose log -CONTAINER1/SERVICE1
+=================================================
+SHUTDOWN DOCKER COMPOSE SERVICES!
+
+#you can bring everything down, removing the entirely containers, with the down command
+#pass --volumes to also remove the data volume used by redis container:
+
+  docker compose down --volumes
+
+         stoping CONTAIER-APP1...DONE
+         stoping CONTAIER-APP2...DONE
+         removing CONTAIER-APP1...DONE
+         removing CONTAIER-APP2...DONE
+         removing network COMPOSE-NAME-compose-counter-net
+         removing volume COMPOSE-NAME-compose-counter-vol
+===============================================
