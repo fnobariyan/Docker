@@ -8,7 +8,9 @@ services:
     ports:
       - "5000:5000"   # port mapping
     networks:
-      -counter-net    #to join this network    
+      -counter-net    #to join this network  
+   depends on:        #start service on dependency order(1 redis 2 web)
+     -redis
   redis:
     -counter-net      #to join this network
     image: "redis:alpine"
