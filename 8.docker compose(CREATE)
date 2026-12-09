@@ -7,8 +7,17 @@ services:
     build: .
     ports:
       - "5000:5000"   # port mapping
+    networks:
+      -counter-net    #to join this network    
   redis:
+    -counter-net      #to join this network
     image: "redis:alpine"
+networks:
+ counter-net
+**if you creat your spcific custom network do this:**
+[ defult:
+   external: true     #in docker host not docker compose
+   name: mynet]
 ---------------------------------------
 vi Dockerfile
 FROM python:3.10-alpine
