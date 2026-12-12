@@ -22,6 +22,8 @@ docker compose restart
  docker compose log
  docker compose log -f (live)
  docker compose log -CONTAINER1/SERVICE1
+#
+docker compose watch
 =================================================
 SHUTDOWN DOCKER COMPOSE SERVICES!
 
